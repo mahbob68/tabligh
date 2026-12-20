@@ -1,1 +1,49 @@
+name: MyDot Test Poster
+
+on:
+  workflow_dispatch:
+    inputs:
+      title:
+        description: 'عنوان پست'
+        required: false
+        default: 'تست'
+      body:
+        description: 'متن و هشتگ‌ها'
+        required: false
+        default: '#عروس #کمدی #۳۶۰'
+      interval_seconds:
+        description: 'فاصله ارسال (ثانیه)'
+        required: false
+        default: '10'
+      max_posts:
+        description: 'تعداد پست در هر اجرا (0 یعنی تا پایان زمان نوبت)'
+        required: false
+        default: '100'
+
+concurrency:
+  group: mydot-test-poster
+  cancel-in-progress: false
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run MyDot Poster
+        env:
+          MYDOT_USER: ${{ secrets.MYDOT_USER }}
+          MYDOT_PASS: ${{ secrets.MYDOT_PASS }}
+          POST_TITLE: "${{ github.event.inputs.title || 'تست' }}"
+          POST_BODY: "${{ github.event.inputs.body || '#عروس #کمدی #۳۶۰' }}"
+          INTERVAL_SECONDS: "${{ github.event.inputs.interval_seconds || '10' }}"
+          MAX_POSTS: "${{ github.event.inputs.max_posts || '100' }}"
+          MAX_RUN_SECONDS: '1800'
+        run: python bot.py
 
