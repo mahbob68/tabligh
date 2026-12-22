@@ -10,7 +10,7 @@ on:
       body:
         description: 'متن و هشتگ‌ها'
         required: false
-        default: '#عروس #کمدی #۳۶۰'
+        default: '#عروس #کمدی #۳۶۰#فوتبال۳۶۰'
       interval_seconds:
         description: 'فاصله ارسال (ثانیه)'
         required: false
