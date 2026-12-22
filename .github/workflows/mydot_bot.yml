@@ -18,7 +18,7 @@ on:
       max_posts:
         description: 'تعداد پست در هر اجرا (0 یعنی تا پایان زمان نوبت)'
         required: false
-        default: '100'
+        default: '200'
 
 concurrency:
   group: mydot-test-poster
